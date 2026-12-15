@@ -19,6 +19,16 @@ spec:
         env:
           - name: APP_env
             value: "production"
+
+    spec:
+      type: LoadBalancer
+      selector:
+        app: my-app
+      ports:
+      - name: http
+        port: 80          # port exposed by the load balancer
+        targetPort: 80    # containerPort of the pod
+        protocol: TCP
         resources:
           requests:
             cpu: "100m"
